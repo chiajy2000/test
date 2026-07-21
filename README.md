@@ -45,6 +45,20 @@ and records **new firms** discovered each day.
    (normalized name + phone + ZIP). Firms not seen before are flagged as
    `is_new` for that run.
 
+## Build phases
+
+The engine is built in priority order, with **reviews last** — so the core
+firm dataset is solid before we layer paid-API review data on top:
+
+1. **Discovery + core attributes (active now).** Find firms, group attorneys
+   to establish ≥2 lawyers, and extract practice areas, states, founded year
+   and headcount. Review enrichers are **disabled by default** in
+   `config/config.yaml`.
+2. **Reviews (final phase).** Flip `enrichment.google_places` /
+   `enrichment.yelp` to `true` and add API keys. The Google Places and Yelp
+   Fusion enrichers are already implemented and unit-tested — turning them on
+   is the last step, not new development.
+
 ## Legal & ethical notes (read this)
 
 - **Reviews use official APIs, not scraping.** Directly scraping Google or

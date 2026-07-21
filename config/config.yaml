@@ -21,8 +21,11 @@ filters:
     - personal injury
 
 enrichment:
-  google_places: true   # needs GOOGLE_PLACES_API_KEY
-  yelp: true            # needs YELP_API_KEY
+  # Reviews are the FINAL phase — build out discovery + firm attributes first,
+  # then flip these on once the core dataset is solid. Code is ready; just
+  # set to true and add API keys when you're ready for the reviews piece.
+  google_places: false  # DEFERRED (last) — needs GOOGLE_PLACES_API_KEY
+  yelp: false           # DEFERRED (last) — needs YELP_API_KEY
   website: true         # fetches the firm's own site (robots.txt-respecting)
   # Max sample reviews stored per source (Yelp API terms cap this at 3).
   max_sample_reviews: 3
