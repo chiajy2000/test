@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Harbor & Vance Injury Law, LLP",
+    "website": "https://example-harborvance.test",
+    "phone": "(415) 555-0142",
+    "address": "500 Market St, San Francisco, CA 94105",
+    "city": "San Francisco",
+    "state": "ca",
+    "zip_code": "94105",
+    "practice_areas": ["personal injury", "car accident", "wrongful death"],
+    "states_practiced": ["ca"],
+    "founded_year": 2004,
+    "headcount_total": 28,
+    "lawyer_count": 9,
+    "attorneys": [
+      {"name": "Dana Harbor", "title": "Partner"},
+      {"name": "Miguel Vance", "title": "Partner"},
+      {"name": "Priya Anand", "title": "Associate"}
+    ]
+  },
+  {
+    "name": "Sunbelt Personal Injury Group, PLLC",
+    "website": "https://example-sunbelt.test",
+    "phone": "512-555-0199",
+    "address": "1200 Congress Ave, Austin, TX 78701",
+    "city": "Austin",
+    "state": "tx",
+    "zip_code": "78701",
+    "practice_areas": ["personal injury", "truck accident", "medical malpractice"],
+    "states_practiced": ["tx"],
+    "founded_year": 2011,
+    "headcount_total": 15,
+    "lawyer_count": 5,
+    "attorneys": [
+      {"name": "Grace Ochoa", "title": "Founding Partner"},
+      {"name": "Ben Whitlock", "title": "Partner"}
+    ]
+  },
+  {
+    "name": "Cascade Trial Attorneys",
+    "website": "https://example-cascade.test",
+    "phone": "305-555-0177",
+    "address": "801 Brickell Ave, Miami, FL 33131",
+    "city": "Miami",
+    "state": "fl",
+    "zip_code": "33131",
+    "practice_areas": ["personal injury", "premises liability", "slip and fall"],
+    "states_practiced": ["fl"],
+    "founded_year": 1998,
+    "headcount_total": 40,
+    "lawyer_count": 12,
+    "attorneys": [
+      {"name": "Alicia Rowe", "title": "Partner"},
+      {"name": "Thomas Reed", "title": "Partner"},
+      {"name": "Nina Costa", "title": "Associate"}
+    ]
+  },
+  {
+    "name": "Solo Justice — Law Office of Kevin Tran",
+    "website": "https://example-solo.test",
+    "phone": "213-555-0110",
+    "address": "700 S Flower St, Los Angeles, CA 90017",
+    "city": "Los Angeles",
+    "state": "ca",
+    "zip_code": "90017",
+    "practice_areas": ["personal injury"],
+    "states_practiced": ["ca"],
+    "founded_year": 2019,
+    "headcount_total": 2,
+    "lawyer_count": 1,
+    "attorneys": [
+      {"name": "Kevin Tran", "title": "Owner"}
+    ]
+  },
+  {
+    "name": "Meridian Estate & Tax Counsel",
+    "website": "https://example-meridian.test",
+    "phone": "312-555-0133",
+    "address": "233 S Wacker Dr, Chicago, IL 60606",
+    "city": "Chicago",
+    "state": "il",
+    "zip_code": "60606",
+    "practice_areas": ["estate planning", "tax law"],
+    "states_practiced": ["il"],
+    "founded_year": 2008,
+    "headcount_total": 22,
+    "lawyer_count": 7,
+    "attorneys": [
+      {"name": "Robert Klein", "title": "Partner"},
+      {"name": "Susan Meridian", "title": "Partner"}
+    ]
+  }
+]

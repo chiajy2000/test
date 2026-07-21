@@ -1,0 +1,39 @@
+# Consumer law firm scraping engine — configuration
+
+# Practice area vertical we are building out. Start with personal injury.
+practice_areas:
+  - personal injury
+
+# States to crawl during discovery (two-letter codes, lowercase).
+states:
+  - ca
+  - tx
+  - fl
+  - ny
+  - il
+
+filters:
+  # A firm must have at least this many lawyers to be stored.
+  min_lawyers: 2
+  # A firm must match at least one of these practice areas (case-insensitive
+  # substring match against the firm's detected practice areas).
+  require_practice_areas:
+    - personal injury
+
+enrichment:
+  google_places: true   # needs GOOGLE_PLACES_API_KEY
+  yelp: true            # needs YELP_API_KEY
+  website: true         # fetches the firm's own site (robots.txt-respecting)
+  # Max sample reviews stored per source (Yelp API terms cap this at 3).
+  max_sample_reviews: 3
+
+rate_limit:
+  # Minimum seconds between requests to the same host.
+  min_interval_seconds: 2.0
+  # Request timeout in seconds.
+  timeout_seconds: 20
+  user_agent: "consumer-lawfirm-scraper/1.0 (+https://github.com/chiajy2000/test)"
+  respect_robots_txt: true
+
+# Discovery source defaults (can be overridden on the CLI with --source).
+default_source: fixtures

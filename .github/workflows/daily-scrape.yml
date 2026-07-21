@@ -1,0 +1,62 @@
+name: Daily law firm scrape
+
+on:
+  schedule:
+    # 09:00 UTC every day. Adjust to taste.
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Discovery source"
+        default: "justia"
+      states:
+        description: "Comma-separated state codes (blank = config default)"
+        default: ""
+      limit:
+        description: "Max firms to process (blank = no limit)"
+        default: ""
+
+concurrency:
+  group: daily-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          YELP_API_KEY: ${{ secrets.YELP_API_KEY }}
+        run: |
+          SOURCE="${{ github.event.inputs.source || 'justia' }}"
+          ARGS="run --source $SOURCE"
+          if [ -n "${{ github.event.inputs.states }}" ]; then ARGS="$ARGS --state ${{ github.event.inputs.states }}"; fi
+          if [ -n "${{ github.event.inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ github.event.inputs.limit }}"; fi
+          python -m lawscraper.cli init-db
+          python -m lawscraper.cli $ARGS
+          python -m lawscraper.cli stats
+
+      - name: Export snapshot
+        run: |
+          mkdir -p snapshots
+          DATE=$(date -u +%Y-%m-%d)
+          python -m lawscraper.cli export --format csv  --out "snapshots/firms-$DATE.csv"
+          python -m lawscraper.cli export --format json --out "snapshots/firms-$DATE.json"
+
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firm-snapshot
+          path: snapshots/
+          retention-days: 30

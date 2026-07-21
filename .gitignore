@@ -1,9 +1,18 @@
+# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.env
 .venv/
 venv/
-*.log
+*.egg-info/
+.pytest_cache/
+
+# Env / secrets
+.env
+
+# Data (DB is regenerated; keep it out of git)
+data/*.db
+data/*.db-journal
+data/*.sqlite
+
+# OS
 .DS_Store
-posted.json
