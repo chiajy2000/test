@@ -19,6 +19,7 @@ from .config import Config, load_config
 from .db import Database
 from .pipeline import Pipeline
 from .ratelimit import PoliteFetcher
+from .sources.avvo import AvvoDiscoverySource
 from .sources.base import DiscoverySource
 from .sources.fixtures import FixtureDiscoverySource
 from .sources.google_places import GooglePlacesEnrichment
@@ -40,7 +41,9 @@ def _build_discovery(name: str, config: Config, fetcher: PoliteFetcher) -> Disco
         return FixtureDiscoverySource()
     if name == "justia":
         return JustiaDiscoverySource(config, fetcher)
-    raise SystemExit(f"Unknown source: {name!r} (choices: fixtures, justia)")
+    if name == "avvo":
+        return AvvoDiscoverySource(config, fetcher)
+    raise SystemExit(f"Unknown source: {name!r} (choices: fixtures, justia, avvo)")
 
 
 def _build_enrichers(config: Config, fetcher: PoliteFetcher) -> list:
@@ -156,7 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("init-db", help="Create the database schema")
 
     run = sub.add_parser("run", help="Run the discover→enrich→filter→store pipeline")
-    run.add_argument("--source", help="Discovery source (fixtures|justia)")
+    run.add_argument("--source", help="Discovery source (fixtures|justia|avvo)")
     run.add_argument("--state", help="Comma-separated state codes to crawl (overrides config)")
     run.add_argument("--practice-area", help="Practice area to target (overrides config)")
     run.add_argument("--limit", type=int, help="Max firms to process")

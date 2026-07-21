@@ -90,11 +90,16 @@ python -m lawscraper.cli stats
 python -m lawscraper.cli export --format csv --out data/firms.csv
 ```
 
-With API keys set in `.env`, run against the live directory source:
+Run against a live directory source (`justia` or `avvo`):
 
 ```bash
 python -m lawscraper.cli run --source justia --state ca --limit 50
+python -m lawscraper.cli run --source avvo   --state tx --limit 50
 ```
+
+Adding another directory is just a `SelectorSet` + URL template subclassing
+`DirectoryDiscoverySource` (see `sources/avvo.py` for the pattern) — the
+fetch/parse/group/dedup machinery is shared.
 
 ## Configuration
 
@@ -144,7 +149,9 @@ lawscraper/
   sources/
     base.py         DiscoverySource / EnrichmentSource interfaces
     fixtures.py     offline sample discovery source
-    justia.py       directory discovery (HTML)
+    directory.py    shared directory fetch/parse/group + base class
+    justia.py       Justia directory discovery (selectors only)
+    avvo.py         Avvo directory discovery (selectors only)
     google_places.py  Google Places enrichment
     yelp.py         Yelp Fusion enrichment
     website.py      firm-website detail extraction
