@@ -93,7 +93,27 @@ python -m lawscraper.cli stats
 python -m lawscraper.cli export --format csv --out data/firms.csv
 ```
 
-Run against a live directory source (`justia` or `avvo`):
+### Finding real firms (recommended): web-search discovery
+
+`--source websearch` finds **real** firms via a general web-search API instead
+of scraping directory HTML. Set **one** provider key in `.env`
+(`SERPER_API_KEY`, `SERPAPI_API_KEY`, `BRAVE_SEARCH_API_KEY`, `TAVILY_API_KEY`,
+or `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_CX`) — the engine auto-selects it:
+
+```bash
+echo "SERPER_API_KEY=sk_..." >> .env
+python -m lawscraper.cli run --source websearch --state ca,tx,fl,ny,il
+```
+
+How it works: for each state it runs several search queries ("best personal
+injury law firm in California", …), drops aggregator/directory domains (Yelp,
+Justia, FindLaw, …) so only real firm websites remain, dedupes by domain, then
+the website enricher confirms **≥ 2 lawyers** (from stated counts *or* by
+counting attorney-bio pages) and fills in practice areas, founding year,
+states and headcount. The run stops once each state hits the
+`target_per_state` goal.
+
+### Alternative: directory sources
 
 ```bash
 python -m lawscraper.cli run --source justia --state ca --limit 50
@@ -156,6 +176,8 @@ lawscraper/
   sources/
     base.py         DiscoverySource / EnrichmentSource interfaces
     fixtures.py     offline sample discovery source
+    websearch.py    web-search discovery (finds real firms) — recommended
+    search_clients.py  Serper/SerpAPI/Brave/Tavily/Google CSE clients
     directory.py    shared directory fetch/parse/group + base class
     justia.py       Justia directory discovery (selectors only)
     avvo.py         Avvo directory discovery (selectors only)

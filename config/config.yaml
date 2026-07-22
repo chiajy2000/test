@@ -28,6 +28,23 @@ discovery:
   # Max listing pages to fetch per state (politeness / cost cap).
   max_pages: 10
 
+  # Web-search discovery (`--source websearch`) — finds REAL firms via a
+  # general web-search API. Uses whichever provider key is present in .env
+  # (SERPER / SERPAPI / BRAVE / TAVILY / GOOGLE_CSE).
+  websearch:
+    provider: auto        # auto | serper | serpapi | brave | tavily | google_cse
+    results_per_query: 10
+    queries:
+      - "best {practice_area} law firm in {state}"
+      - "top {practice_area} attorneys {state}"
+      - "{practice_area} law firm {state}"
+      # City-scoped queries fire only for states listed under `cities` below.
+      - "{practice_area} law firm {city}"
+    # Optional: per-state cities for finer-grained coverage.
+    cities: {}
+    #   ca: [Los Angeles, San Diego, San Jose, San Francisco, Sacramento]
+    #   tx: [Houston, Dallas, Austin, San Antonio, Fort Worth]
+
 enrichment:
   # Reviews are the FINAL phase — build out discovery + firm attributes first,
   # then flip these on once the core dataset is solid. Code is ready; just

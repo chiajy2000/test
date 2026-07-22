@@ -25,6 +25,7 @@ from .sources.fixtures import SEED_FIXTURE, FixtureDiscoverySource
 from .sources.google_places import GooglePlacesEnrichment
 from .sources.justia import JustiaDiscoverySource
 from .sources.website import WebsiteEnrichment
+from .sources.websearch import WebSearchDiscoverySource
 from .sources.yelp import YelpEnrichment
 
 EXPORT_FIELDS = [
@@ -45,7 +46,11 @@ def _build_discovery(name: str, config: Config, fetcher: PoliteFetcher) -> Disco
         return JustiaDiscoverySource(config, fetcher)
     if name == "avvo":
         return AvvoDiscoverySource(config, fetcher)
-    raise SystemExit(f"Unknown source: {name!r} (choices: fixtures, seed, justia, avvo)")
+    if name == "websearch":
+        return WebSearchDiscoverySource(config)
+    raise SystemExit(
+        f"Unknown source: {name!r} (choices: fixtures, seed, justia, avvo, websearch)"
+    )
 
 
 def _build_enrichers(config: Config, fetcher: PoliteFetcher) -> list:
@@ -86,6 +91,14 @@ def cmd_run(args, config: Config) -> int:
     source_name = args.source or config.default_source
     discovery = _build_discovery(source_name, config, fetcher)
     enrichers = [] if getattr(args, "no_enrich", False) else _build_enrichers(config, fetcher)
+
+    if isinstance(discovery, WebSearchDiscoverySource):
+        client = discovery.client
+        if client is None:
+            print("! websearch: no search API key set (SERPER/SERPAPI/BRAVE/"
+                  "TAVILY/GOOGLE_CSE) — set one in .env to discover real firms.")
+        else:
+            print(f"Web-search provider: {client.name}")
 
     active = [e.name for e in enrichers if e.available]
     print(f"Enrichers active: {', '.join(active) or 'none (no API keys / all disabled)'}")
@@ -180,7 +193,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("init-db", help="Create the database schema")
 
     run = sub.add_parser("run", help="Run the discover→enrich→filter→store pipeline")
-    run.add_argument("--source", help="Discovery source (fixtures|seed|justia|avvo)")
+    run.add_argument("--source",
+                     help="Discovery source (fixtures|seed|justia|avvo|websearch)")
     run.add_argument("--state", help="Comma-separated state codes to crawl (overrides config)")
     run.add_argument("--practice-area", help="Practice area to target (overrides config)")
     run.add_argument("--limit", type=int, help="Max firms to process")
