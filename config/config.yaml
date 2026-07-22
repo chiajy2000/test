@@ -20,6 +20,14 @@ filters:
   require_practice_areas:
     - personal injury
 
+discovery:
+  # Coverage goal: collect at least this many qualifying firms per state.
+  # Directory sources keep paginating a state until they reach it (or run out
+  # of pages); the run reports any state that falls short.
+  target_per_state: 5
+  # Max listing pages to fetch per state (politeness / cost cap).
+  max_pages: 10
+
 enrichment:
   # Reviews are the FINAL phase — build out discovery + firm attributes first,
   # then flip these on once the core dataset is solid. Code is ready; just

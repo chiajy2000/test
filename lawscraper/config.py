@@ -41,6 +41,8 @@ class Config:
     states: list[str] = field(default_factory=list)
     min_lawyers: int = 2
     require_practice_areas: list[str] = field(default_factory=lambda: ["personal injury"])
+    target_per_state: int = 5
+    max_pages: int = 10
     enrichment: dict[str, Any] = field(default_factory=dict)
     rate_limit: RateLimitConfig = field(default_factory=RateLimitConfig)
     default_source: str = "fixtures"
@@ -64,6 +66,7 @@ def load_config(path: Path | str | None = None) -> Config:
         raw = yaml.safe_load(path.read_text()) or {}
 
     filters = raw.get("filters", {}) or {}
+    discovery = raw.get("discovery", {}) or {}
     rl = raw.get("rate_limit", {}) or {}
 
     db_path = os.environ.get("LAWSCRAPER_DB")
@@ -72,6 +75,8 @@ def load_config(path: Path | str | None = None) -> Config:
         states=raw.get("states", []),
         min_lawyers=int(filters.get("min_lawyers", 2)),
         require_practice_areas=filters.get("require_practice_areas", ["personal injury"]),
+        target_per_state=int(discovery.get("target_per_state", 5)),
+        max_pages=int(discovery.get("max_pages", 10)),
         enrichment=raw.get("enrichment", {}) or {},
         rate_limit=RateLimitConfig(
             min_interval_seconds=float(rl.get("min_interval_seconds", 2.0)),

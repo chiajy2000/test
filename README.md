@@ -85,6 +85,9 @@ python -m lawscraper.cli init-db
 # Run the pipeline offline with bundled sample data
 python -m lawscraper.cli run --source fixtures
 
+# Demonstrate the ≥5-firms-per-state coverage target offline (seed dataset)
+python -m lawscraper.cli run --source seed --no-enrich
+
 # Inspect
 python -m lawscraper.cli stats
 python -m lawscraper.cli export --format csv --out data/firms.csv
@@ -109,6 +112,10 @@ Edit `config/config.yaml`:
 - `states` — states to crawl for discovery
 - `filters.min_lawyers` — minimum lawyer count (default: 2)
 - `filters.require_practice_areas` — practice areas a firm must match
+- `discovery.target_per_state` — coverage goal; directory sources page each
+  state until they reach it, and every run prints per-state coverage and flags
+  any state below the target (default: 5)
+- `discovery.max_pages` — max listing pages fetched per state (default: 10)
 - `rate_limit` — per-host request pacing and user agent
 - `enrichment` — toggle Google / Yelp / website enrichment
 

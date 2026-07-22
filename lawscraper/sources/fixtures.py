@@ -13,7 +13,9 @@ from typing import Iterable
 from ..models import Attorney, LawFirm
 from .base import DiscoverySource
 
-DEFAULT_FIXTURE = Path(__file__).resolve().parent.parent.parent / "data" / "sample_firms.json"
+_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+DEFAULT_FIXTURE = _DATA_DIR / "sample_firms.json"
+SEED_FIXTURE = _DATA_DIR / "seed_firms.json"
 
 
 class FixtureDiscoverySource(DiscoverySource):

@@ -77,3 +77,12 @@ def test_directory_respects_limit():
     src = _StubDirectory(_config(), fetcher=_FakeFetcher())
     firms = list(src.discover(["tx"], ["personal injury"], limit=0 or None))
     assert len(firms) == 1
+
+
+def test_directory_stops_early_when_target_met():
+    # target_per_state=1 and page 1 already yields a firm -> no page 2 fetch.
+    cfg = Config(rate_limit=RateLimitConfig(min_interval_seconds=0), target_per_state=1)
+    fetcher = _FakeFetcher()
+    src = _StubDirectory(cfg, fetcher=fetcher)
+    list(src.discover(["tx"], ["personal injury"]))
+    assert fetcher.calls == ["https://example.test/tx"]  # stopped after page 1

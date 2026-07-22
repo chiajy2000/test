@@ -26,6 +26,7 @@ class RunResult:
     updated: int = 0
     filtered_out: int = 0
     new_firm_names: list[str] = field(default_factory=list)
+    per_state_new: dict[str, int] = field(default_factory=dict)
 
     def summary(self) -> str:
         return (
@@ -88,6 +89,8 @@ class Pipeline:
             if is_new:
                 result.new_firms += 1
                 result.new_firm_names.append(firm.name)
+                st = (firm.state or "?").lower()
+                result.per_state_new[st] = result.per_state_new.get(st, 0) + 1
             else:
                 result.updated += 1
 

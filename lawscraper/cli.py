@@ -21,7 +21,7 @@ from .pipeline import Pipeline
 from .ratelimit import PoliteFetcher
 from .sources.avvo import AvvoDiscoverySource
 from .sources.base import DiscoverySource
-from .sources.fixtures import FixtureDiscoverySource
+from .sources.fixtures import SEED_FIXTURE, FixtureDiscoverySource
 from .sources.google_places import GooglePlacesEnrichment
 from .sources.justia import JustiaDiscoverySource
 from .sources.website import WebsiteEnrichment
@@ -39,11 +39,13 @@ EXPORT_FIELDS = [
 def _build_discovery(name: str, config: Config, fetcher: PoliteFetcher) -> DiscoverySource:
     if name == "fixtures":
         return FixtureDiscoverySource()
+    if name == "seed":
+        return FixtureDiscoverySource(SEED_FIXTURE)
     if name == "justia":
         return JustiaDiscoverySource(config, fetcher)
     if name == "avvo":
         return AvvoDiscoverySource(config, fetcher)
-    raise SystemExit(f"Unknown source: {name!r} (choices: fixtures, justia, avvo)")
+    raise SystemExit(f"Unknown source: {name!r} (choices: fixtures, seed, justia, avvo)")
 
 
 def _build_enrichers(config: Config, fetcher: PoliteFetcher) -> list:
@@ -83,7 +85,7 @@ def cmd_run(args, config: Config) -> int:
 
     source_name = args.source or config.default_source
     discovery = _build_discovery(source_name, config, fetcher)
-    enrichers = _build_enrichers(config, fetcher)
+    enrichers = [] if getattr(args, "no_enrich", False) else _build_enrichers(config, fetcher)
 
     active = [e.name for e in enrichers if e.available]
     print(f"Enrichers active: {', '.join(active) or 'none (no API keys / all disabled)'}")
@@ -95,8 +97,27 @@ def cmd_run(args, config: Config) -> int:
         print("New firms this run:")
         for name in result.new_firm_names:
             print(f"  + {name}")
+
+    _report_coverage(db, config)
     db.close()
     return 0
+
+
+def _report_coverage(db: Database, config: Config) -> None:
+    """Show cumulative firms-per-state vs the target and flag shortfalls."""
+    target = config.target_per_state
+    by_state = db.stats()["by_state"]
+    print(f"\nCoverage (target ≥ {target} firms/state):")
+    shortfalls = []
+    for st in config.states:
+        count = by_state.get(st, 0)
+        mark = "ok" if count >= target else "SHORT"
+        if count < target:
+            shortfalls.append((st, count))
+        print(f"  {st}: {count:>3}  [{mark}]")
+    if shortfalls:
+        listed = ", ".join(f"{st}({c})" for st, c in shortfalls)
+        print(f"  ! Below target: {listed} — widen states/pages or add sources.")
 
 
 def cmd_stats(args, config: Config) -> int:
@@ -159,10 +180,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("init-db", help="Create the database schema")
 
     run = sub.add_parser("run", help="Run the discover→enrich→filter→store pipeline")
-    run.add_argument("--source", help="Discovery source (fixtures|justia|avvo)")
+    run.add_argument("--source", help="Discovery source (fixtures|seed|justia|avvo)")
     run.add_argument("--state", help="Comma-separated state codes to crawl (overrides config)")
     run.add_argument("--practice-area", help="Practice area to target (overrides config)")
     run.add_argument("--limit", type=int, help="Max firms to process")
+    run.add_argument("--no-enrich", action="store_true",
+                     help="Skip all enrichment (fast discovery-only / coverage run)")
 
     sub.add_parser("stats", help="Show database statistics")
 

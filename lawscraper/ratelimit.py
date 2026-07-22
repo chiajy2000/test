@@ -32,12 +32,19 @@ class PoliteFetcher:
         parsed = urlparse(host_url)
         base = f"{parsed.scheme}://{parsed.netloc}"
         if base not in self._robots:
-            rp = robotparser.RobotFileParser()
-            rp.set_url(f"{base}/robots.txt")
+            rp: Optional[robotparser.RobotFileParser] = robotparser.RobotFileParser()
             try:
-                rp.read()
-            except Exception:
-                rp = None  # robots unreadable -> treat as allowed but be polite
+                # Fetch with a bounded timeout via our session — robotparser's
+                # own read() uses urllib with no timeout and can hang forever.
+                resp = self.session.get(
+                    f"{base}/robots.txt", timeout=self.cfg.timeout_seconds
+                )
+                if resp.status_code >= 400:
+                    rp.parse([])  # no robots => allow all
+                else:
+                    rp.parse(resp.text.splitlines())
+            except requests.RequestException:
+                rp = None  # unreachable -> treat as allowed but stay polite
             self._robots[base] = rp
         return self._robots[base]
 

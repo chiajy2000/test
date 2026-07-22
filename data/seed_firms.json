@@ -1,0 +1,972 @@
+[
+  {
+    "name": "Los Angeles Injury Law Partners",
+    "website": "https://example-ca0.test",
+    "phone": "(213) 555-0100",
+    "address": "100 Main St, Los Angeles, CA 90017",
+    "city": "Los Angeles",
+    "state": "ca",
+    "zip_code": "90017",
+    "practice_areas": [
+      "personal injury",
+      "car accident",
+      "wrongful death"
+    ],
+    "states_practiced": [
+      "ca"
+    ],
+    "founded_year": 2006,
+    "headcount_total": 14,
+    "lawyer_count": 4,
+    "attorneys": [
+      {
+        "name": "Bennett Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Bennett Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Bennett Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Bennett Attorney 4",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Harmon & Vasquez Trial Attorneys",
+    "website": "https://example-ca1.test",
+    "phone": "(619) 555-0101",
+    "address": "110 Main St, San Diego, CA 92101",
+    "city": "San Diego",
+    "state": "ca",
+    "zip_code": "92101",
+    "practice_areas": [
+      "personal injury",
+      "truck accident",
+      "medical malpractice"
+    ],
+    "states_practiced": [
+      "ca"
+    ],
+    "founded_year": 2014,
+    "headcount_total": 6,
+    "lawyer_count": 2,
+    "attorneys": [
+      {
+        "name": "Harmon Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Harmon Attorney 2",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "San Jose Personal Injury Group",
+    "website": "https://example-ca2.test",
+    "phone": "(408) 555-0102",
+    "address": "120 Main St, San Jose, CA 95113",
+    "city": "San Jose",
+    "state": "ca",
+    "zip_code": "95113",
+    "practice_areas": [
+      "personal injury",
+      "premises liability",
+      "slip and fall"
+    ],
+    "states_practiced": [
+      "ca"
+    ],
+    "founded_year": 1999,
+    "headcount_total": 25,
+    "lawyer_count": 7,
+    "attorneys": [
+      {
+        "name": "Coleman Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 5",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 6",
+        "title": "Attorney"
+      },
+      {
+        "name": "Coleman Attorney 7",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Rivera, Stein & Associates",
+    "website": "https://example-ca3.test",
+    "phone": "(415) 555-0103",
+    "address": "130 Main St, San Francisco, CA 94105",
+    "city": "San Francisco",
+    "state": "ca",
+    "zip_code": "94105",
+    "practice_areas": [
+      "personal injury",
+      "motorcycle accident",
+      "product liability"
+    ],
+    "states_practiced": [
+      "ca"
+    ],
+    "founded_year": 2010,
+    "headcount_total": 11,
+    "lawyer_count": 3,
+    "attorneys": [
+      {
+        "name": "Rivera Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Rivera Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Rivera Attorney 3",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Guardian Sacramento Accident Lawyers",
+    "website": "https://example-ca4.test",
+    "phone": "(916) 555-0104",
+    "address": "140 Main St, Sacramento, CA 95814",
+    "city": "Sacramento",
+    "state": "ca",
+    "zip_code": "95814",
+    "practice_areas": [
+      "personal injury",
+      "nursing home abuse",
+      "brain injury"
+    ],
+    "states_practiced": [
+      "ca"
+    ],
+    "founded_year": 2018,
+    "headcount_total": 18,
+    "lawyer_count": 5,
+    "attorneys": [
+      {
+        "name": "Donovan Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Donovan Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Donovan Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Donovan Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Donovan Attorney 5",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Houston Injury Law Partners",
+    "website": "https://example-tx0.test",
+    "phone": "(713) 555-0100",
+    "address": "100 Main St, Houston, TX 77002",
+    "city": "Houston",
+    "state": "tx",
+    "zip_code": "77002",
+    "practice_areas": [
+      "personal injury",
+      "car accident",
+      "wrongful death"
+    ],
+    "states_practiced": [
+      "tx"
+    ],
+    "founded_year": 2006,
+    "headcount_total": 14,
+    "lawyer_count": 4,
+    "attorneys": [
+      {
+        "name": "Callahan Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Callahan Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Callahan Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Callahan Attorney 4",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Whitfield & Munoz Trial Attorneys",
+    "website": "https://example-tx1.test",
+    "phone": "(214) 555-0101",
+    "address": "110 Main St, Dallas, TX 75201",
+    "city": "Dallas",
+    "state": "tx",
+    "zip_code": "75201",
+    "practice_areas": [
+      "personal injury",
+      "truck accident",
+      "medical malpractice"
+    ],
+    "states_practiced": [
+      "tx"
+    ],
+    "founded_year": 2014,
+    "headcount_total": 6,
+    "lawyer_count": 2,
+    "attorneys": [
+      {
+        "name": "Whitfield Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Whitfield Attorney 2",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Austin Personal Injury Group",
+    "website": "https://example-tx2.test",
+    "phone": "(512) 555-0102",
+    "address": "120 Main St, Austin, TX 78701",
+    "city": "Austin",
+    "state": "tx",
+    "zip_code": "78701",
+    "practice_areas": [
+      "personal injury",
+      "premises liability",
+      "slip and fall"
+    ],
+    "states_practiced": [
+      "tx"
+    ],
+    "founded_year": 1999,
+    "headcount_total": 25,
+    "lawyer_count": 7,
+    "attorneys": [
+      {
+        "name": "Barrett Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 5",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 6",
+        "title": "Attorney"
+      },
+      {
+        "name": "Barrett Attorney 7",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Salazar, Kline & Associates",
+    "website": "https://example-tx3.test",
+    "phone": "(210) 555-0103",
+    "address": "130 Main St, San Antonio, TX 78205",
+    "city": "San Antonio",
+    "state": "tx",
+    "zip_code": "78205",
+    "practice_areas": [
+      "personal injury",
+      "motorcycle accident",
+      "product liability"
+    ],
+    "states_practiced": [
+      "tx"
+    ],
+    "founded_year": 2010,
+    "headcount_total": 11,
+    "lawyer_count": 3,
+    "attorneys": [
+      {
+        "name": "Salazar Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Salazar Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Salazar Attorney 3",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Guardian Fort Worth Accident Lawyers",
+    "website": "https://example-tx4.test",
+    "phone": "(817) 555-0104",
+    "address": "140 Main St, Fort Worth, TX 76102",
+    "city": "Fort Worth",
+    "state": "tx",
+    "zip_code": "76102",
+    "practice_areas": [
+      "personal injury",
+      "nursing home abuse",
+      "brain injury"
+    ],
+    "states_practiced": [
+      "tx"
+    ],
+    "founded_year": 2018,
+    "headcount_total": 18,
+    "lawyer_count": 5,
+    "attorneys": [
+      {
+        "name": "Mercer Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Mercer Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Mercer Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Mercer Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Mercer Attorney 5",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Miami Injury Law Partners",
+    "website": "https://example-fl0.test",
+    "phone": "(305) 555-0100",
+    "address": "100 Main St, Miami, FL 33131",
+    "city": "Miami",
+    "state": "fl",
+    "zip_code": "33131",
+    "practice_areas": [
+      "personal injury",
+      "car accident",
+      "wrongful death"
+    ],
+    "states_practiced": [
+      "fl"
+    ],
+    "founded_year": 2006,
+    "headcount_total": 14,
+    "lawyer_count": 4,
+    "attorneys": [
+      {
+        "name": "Alvarez Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Alvarez Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Alvarez Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Alvarez Attorney 4",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Delgado & Frost Trial Attorneys",
+    "website": "https://example-fl1.test",
+    "phone": "(407) 555-0101",
+    "address": "110 Main St, Orlando, FL 32801",
+    "city": "Orlando",
+    "state": "fl",
+    "zip_code": "32801",
+    "practice_areas": [
+      "personal injury",
+      "truck accident",
+      "medical malpractice"
+    ],
+    "states_practiced": [
+      "fl"
+    ],
+    "founded_year": 2014,
+    "headcount_total": 6,
+    "lawyer_count": 2,
+    "attorneys": [
+      {
+        "name": "Delgado Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Delgado Attorney 2",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Tampa Personal Injury Group",
+    "website": "https://example-fl2.test",
+    "phone": "(813) 555-0102",
+    "address": "120 Main St, Tampa, FL 33602",
+    "city": "Tampa",
+    "state": "fl",
+    "zip_code": "33602",
+    "practice_areas": [
+      "personal injury",
+      "premises liability",
+      "slip and fall"
+    ],
+    "states_practiced": [
+      "fl"
+    ],
+    "founded_year": 1999,
+    "headcount_total": 25,
+    "lawyer_count": 7,
+    "attorneys": [
+      {
+        "name": "Castellano Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 5",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 6",
+        "title": "Attorney"
+      },
+      {
+        "name": "Castellano Attorney 7",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Marino, Quinn & Associates",
+    "website": "https://example-fl3.test",
+    "phone": "(904) 555-0103",
+    "address": "130 Main St, Jacksonville, FL 32202",
+    "city": "Jacksonville",
+    "state": "fl",
+    "zip_code": "32202",
+    "practice_areas": [
+      "personal injury",
+      "motorcycle accident",
+      "product liability"
+    ],
+    "states_practiced": [
+      "fl"
+    ],
+    "founded_year": 2010,
+    "headcount_total": 11,
+    "lawyer_count": 3,
+    "attorneys": [
+      {
+        "name": "Marino Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Marino Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Marino Attorney 3",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Guardian Fort Lauderdale Accident Lawyers",
+    "website": "https://example-fl4.test",
+    "phone": "(954) 555-0104",
+    "address": "140 Main St, Fort Lauderdale, FL 33301",
+    "city": "Fort Lauderdale",
+    "state": "fl",
+    "zip_code": "33301",
+    "practice_areas": [
+      "personal injury",
+      "nursing home abuse",
+      "brain injury"
+    ],
+    "states_practiced": [
+      "fl"
+    ],
+    "founded_year": 2018,
+    "headcount_total": 18,
+    "lawyer_count": 5,
+    "attorneys": [
+      {
+        "name": "Escobar Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Escobar Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Escobar Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Escobar Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Escobar Attorney 5",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "New York Injury Law Partners",
+    "website": "https://example-ny0.test",
+    "phone": "(212) 555-0100",
+    "address": "100 Main St, New York, NY 10007",
+    "city": "New York",
+    "state": "ny",
+    "zip_code": "10007",
+    "practice_areas": [
+      "personal injury",
+      "car accident",
+      "wrongful death"
+    ],
+    "states_practiced": [
+      "ny"
+    ],
+    "founded_year": 2006,
+    "headcount_total": 14,
+    "lawyer_count": 4,
+    "attorneys": [
+      {
+        "name": "Kaplan Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kaplan Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kaplan Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kaplan Attorney 4",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Feldman & Nguyen Trial Attorneys",
+    "website": "https://example-ny1.test",
+    "phone": "(716) 555-0101",
+    "address": "110 Main St, Buffalo, NY 14202",
+    "city": "Buffalo",
+    "state": "ny",
+    "zip_code": "14202",
+    "practice_areas": [
+      "personal injury",
+      "truck accident",
+      "medical malpractice"
+    ],
+    "states_practiced": [
+      "ny"
+    ],
+    "founded_year": 2014,
+    "headcount_total": 6,
+    "lawyer_count": 2,
+    "attorneys": [
+      {
+        "name": "Feldman Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Feldman Attorney 2",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Rochester Personal Injury Group",
+    "website": "https://example-ny2.test",
+    "phone": "(585) 555-0102",
+    "address": "120 Main St, Rochester, NY 14604",
+    "city": "Rochester",
+    "state": "ny",
+    "zip_code": "14604",
+    "practice_areas": [
+      "personal injury",
+      "premises liability",
+      "slip and fall"
+    ],
+    "states_practiced": [
+      "ny"
+    ],
+    "founded_year": 1999,
+    "headcount_total": 25,
+    "lawyer_count": 7,
+    "attorneys": [
+      {
+        "name": "O'Brien Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 5",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 6",
+        "title": "Attorney"
+      },
+      {
+        "name": "O'Brien Attorney 7",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Weiss, Patel & Associates",
+    "website": "https://example-ny3.test",
+    "phone": "(518) 555-0103",
+    "address": "130 Main St, Albany, NY 12207",
+    "city": "Albany",
+    "state": "ny",
+    "zip_code": "12207",
+    "practice_areas": [
+      "personal injury",
+      "motorcycle accident",
+      "product liability"
+    ],
+    "states_practiced": [
+      "ny"
+    ],
+    "founded_year": 2010,
+    "headcount_total": 11,
+    "lawyer_count": 3,
+    "attorneys": [
+      {
+        "name": "Weiss Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Weiss Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Weiss Attorney 3",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Guardian Syracuse Accident Lawyers",
+    "website": "https://example-ny4.test",
+    "phone": "(315) 555-0104",
+    "address": "140 Main St, Syracuse, NY 13202",
+    "city": "Syracuse",
+    "state": "ny",
+    "zip_code": "13202",
+    "practice_areas": [
+      "personal injury",
+      "nursing home abuse",
+      "brain injury"
+    ],
+    "states_practiced": [
+      "ny"
+    ],
+    "founded_year": 2018,
+    "headcount_total": 18,
+    "lawyer_count": 5,
+    "attorneys": [
+      {
+        "name": "Lombardi Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Lombardi Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Lombardi Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Lombardi Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Lombardi Attorney 5",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Chicago Injury Law Partners",
+    "website": "https://example-il0.test",
+    "phone": "(312) 555-0100",
+    "address": "100 Main St, Chicago, IL 60602",
+    "city": "Chicago",
+    "state": "il",
+    "zip_code": "60602",
+    "practice_areas": [
+      "personal injury",
+      "car accident",
+      "wrongful death"
+    ],
+    "states_practiced": [
+      "il"
+    ],
+    "founded_year": 2006,
+    "headcount_total": 14,
+    "lawyer_count": 4,
+    "attorneys": [
+      {
+        "name": "Novak Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Novak Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Novak Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Novak Attorney 4",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Schultz & Ramos Trial Attorneys",
+    "website": "https://example-il1.test",
+    "phone": "(630) 555-0101",
+    "address": "110 Main St, Aurora, IL 60505",
+    "city": "Aurora",
+    "state": "il",
+    "zip_code": "60505",
+    "practice_areas": [
+      "personal injury",
+      "truck accident",
+      "medical malpractice"
+    ],
+    "states_practiced": [
+      "il"
+    ],
+    "founded_year": 2014,
+    "headcount_total": 6,
+    "lawyer_count": 2,
+    "attorneys": [
+      {
+        "name": "Schultz Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Schultz Attorney 2",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Naperville Personal Injury Group",
+    "website": "https://example-il2.test",
+    "phone": "(331) 555-0102",
+    "address": "120 Main St, Naperville, IL 60540",
+    "city": "Naperville",
+    "state": "il",
+    "zip_code": "60540",
+    "practice_areas": [
+      "personal injury",
+      "premises liability",
+      "slip and fall"
+    ],
+    "states_practiced": [
+      "il"
+    ],
+    "founded_year": 1999,
+    "headcount_total": 25,
+    "lawyer_count": 7,
+    "attorneys": [
+      {
+        "name": "Kowalski Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 5",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 6",
+        "title": "Attorney"
+      },
+      {
+        "name": "Kowalski Attorney 7",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Fischer, Okafor & Associates",
+    "website": "https://example-il3.test",
+    "phone": "(217) 555-0103",
+    "address": "130 Main St, Springfield, IL 62701",
+    "city": "Springfield",
+    "state": "il",
+    "zip_code": "62701",
+    "practice_areas": [
+      "personal injury",
+      "motorcycle accident",
+      "product liability"
+    ],
+    "states_practiced": [
+      "il"
+    ],
+    "founded_year": 2010,
+    "headcount_total": 11,
+    "lawyer_count": 3,
+    "attorneys": [
+      {
+        "name": "Fischer Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Fischer Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Fischer Attorney 3",
+        "title": "Attorney"
+      }
+    ]
+  },
+  {
+    "name": "Guardian Peoria Accident Lawyers",
+    "website": "https://example-il4.test",
+    "phone": "(309) 555-0104",
+    "address": "140 Main St, Peoria, IL 61602",
+    "city": "Peoria",
+    "state": "il",
+    "zip_code": "61602",
+    "practice_areas": [
+      "personal injury",
+      "nursing home abuse",
+      "brain injury"
+    ],
+    "states_practiced": [
+      "il"
+    ],
+    "founded_year": 2018,
+    "headcount_total": 18,
+    "lawyer_count": 5,
+    "attorneys": [
+      {
+        "name": "Petrov Attorney 1",
+        "title": "Attorney"
+      },
+      {
+        "name": "Petrov Attorney 2",
+        "title": "Attorney"
+      },
+      {
+        "name": "Petrov Attorney 3",
+        "title": "Attorney"
+      },
+      {
+        "name": "Petrov Attorney 4",
+        "title": "Attorney"
+      },
+      {
+        "name": "Petrov Attorney 5",
+        "title": "Attorney"
+      }
+    ]
+  }
+]

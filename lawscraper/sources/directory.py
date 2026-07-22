@@ -152,7 +152,6 @@ class DirectoryDiscoverySource(DiscoverySource):
 
     base_url: str = ""
     selectors: SelectorSet
-    max_pages: int = 5
 
     def __init__(self, config: Config, fetcher: Optional[PoliteFetcher] = None):
         self.config = config
@@ -166,10 +165,13 @@ class DirectoryDiscoverySource(DiscoverySource):
     ) -> Iterable[LawFirm]:
         seen_keys: set[str] = set()
         emitted = 0
+        max_pages = max(self.config.max_pages, 1)
+        # Aim for at least this many firms per state before stopping early.
+        target = max(self.config.target_per_state, 1)
         for practice_area in practice_areas:
             for state in states:
                 records: list[dict] = []
-                for page in range(1, self.max_pages + 1):
+                for page in range(1, max_pages + 1):
                     url = self.listing_url(practice_area, state, page)
                     resp = self.fetcher.get(url)
                     if resp is None or resp.status_code != 200:
@@ -180,6 +182,10 @@ class DirectoryDiscoverySource(DiscoverySource):
                     for r in page_records:
                         r.setdefault("state", state)
                     records.extend(page_records)
+                    # Stop paging this state once we've likely met the target
+                    # (group as we go so we don't over-fetch).
+                    if len(group_by_firm(records, self.name)) >= target:
+                        break
                 for firm in group_by_firm(records, self.name):
                     key = normalize_name(firm.name)
                     if key in seen_keys:
