@@ -84,6 +84,18 @@ def test_websearch_builds_state_full_name_queries():
     assert any("California" in q for q in client.queries)
 
 
+def test_websearch_expands_city_queries_when_configured():
+    client = _FakeClient(results=[])
+    cfg = _config(websearch={
+        "queries": ["{practice_area} law firm {city}"],
+        "cities": {"ca": ["Los Angeles", "San Diego"]},
+    })
+    src = WebSearchDiscoverySource(cfg, client=client)
+    list(src.discover(["ca"], ["personal injury"]))
+    assert "personal injury law firm Los Angeles" in client.queries
+    assert "personal injury law firm San Diego" in client.queries
+
+
 def test_websearch_no_client_yields_nothing():
     cfg = _config()
     cfg.search_keys = {}

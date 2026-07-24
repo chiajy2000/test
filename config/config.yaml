@@ -40,10 +40,14 @@ discovery:
       - "{practice_area} law firm {state}"
       # City-scoped queries fire only for states listed under `cities` below.
       - "{practice_area} law firm {city}"
-    # Optional: per-state cities for finer-grained coverage.
-    cities: {}
-    #   ca: [Los Angeles, San Diego, San Jose, San Francisco, Sacramento]
-    #   tx: [Houston, Dallas, Austin, San Antonio, Fort Worth]
+    # Per-state cities for finer-grained coverage (the "{city}" query fires
+    # once per city listed here, so more cities => easier to clear the target).
+    cities:
+      ca: [Los Angeles, San Diego, San Jose, San Francisco, Sacramento]
+      tx: [Houston, Dallas, Austin, San Antonio, Fort Worth]
+      fl: [Miami, Orlando, Tampa, Jacksonville, Fort Lauderdale]
+      ny: [New York, Buffalo, Rochester, Albany, Syracuse]
+      il: [Chicago, Aurora, Naperville, Springfield, Peoria]
 
 enrichment:
   # Reviews are the FINAL phase — build out discovery + firm attributes first,
