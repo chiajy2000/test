@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justly — AI Legal Counsel for Personal Injury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top bar (persistent) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <span class="brand-name">Justly</span>
+      <span class="brand-tag">Privileged AI Counsel</span>
+    </div>
+    <div class="privilege-badge" title="Communications on this platform are treated as attorney–client privileged.">
+      <span class="lock">🔒</span> Attorney–Client Privileged
+    </div>
+  </header>
+
+  <!-- Step progress rail -->
+  <div class="progress-rail" id="progressRail" hidden>
+    <ol class="steps">
+      <li data-step="intro"><span class="dot"></span>Welcome</li>
+      <li data-step="eligibility"><span class="dot"></span>Case type</li>
+      <li data-step="retainer"><span class="dot"></span>Retainer</li>
+      <li data-step="portal"><span class="dot"></span>Your case</li>
+    </ol>
+  </div>
+
+  <main id="app">
+    <!-- ============ SCREEN 1: INTRODUCTION + SIGNUP ============ -->
+    <section class="screen active" id="screen-intro">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">Personal injury, handled differently</p>
+          <h1>Real legal representation, guided by AI — at half the fee.</h1>
+          <p class="lede">
+            Justly is the first legal platform where your conversations carry
+            <strong>attorney–client privilege</strong>. Tell us what happened,
+            upload your documents, and get a real personal-injury case started in minutes.
+          </p>
+
+          <ul class="benefits">
+            <li><span class="b-ico">🔒</span><div><strong>Privileged from message one.</strong> Everything you share is confidential and protected.</div></li>
+            <li><span class="b-ico">💸</span><div><strong>20% fee, not 40%.</strong> AI does the heavy lifting, so you keep more of your recovery.</div></li>
+            <li><span class="b-ico">⚖️</span><div><strong>Backed by licensed attorneys.</strong> A real legal team reviews your case and steps in when nuance matters.</div></li>
+            <li><span class="b-ico">⏱️</span><div><strong>Start in minutes.</strong> No phone tag, no waiting rooms — begin the moment you sign your retainer.</div></li>
+          </ul>
+
+          <div class="trust-row">
+            <span>✅ No fee unless you win</span>
+            <span>✅ Personal injury focus</span>
+            <span>✅ Human lawyers on call</span>
+          </div>
+        </div>
+
+        <div class="intro-form-card">
+          <h2>Create your privileged account</h2>
+          <p class="muted">We use your email and phone only to secure your account and let your legal team reach you.</p>
+          <form id="signupForm" novalidate>
+            <label>Full legal name
+              <input type="text" name="fullName" placeholder="Jordan A. Rivera" required />
+            </label>
+            <label>Email address
+              <input type="email" name="email" placeholder="you@email.com" required />
+            </label>
+            <label>Mobile phone
+              <input type="tel" name="phone" placeholder="(555) 123-4567" required />
+            </label>
+            <label class="checkline">
+              <input type="checkbox" name="consentCreate" required />
+              <span>I understand Justly is a law-practice platform and I want to start a privileged conversation.</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Continue securely →</button>
+            <p class="fineprint">By continuing you agree to our Terms &amp; Privacy Notice. Creating an account does not by itself form an attorney–client relationship — that begins when you sign a retainer in the next steps.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2: ELIGIBILITY (PI ONLY) ============ -->
+    <section class="screen" id="screen-eligibility">
+      <div class="narrow">
+        <p class="eyebrow">Case type</p>
+        <h1>Right now, Justly only handles <span class="hl">personal injury</span>.</h1>
+        <p class="lede">
+          We built Justly to do one thing exceptionally well. If you were hurt because of
+          someone else's actions, you're in the right place. Which best describes what happened?
+        </p>
+
+        <div class="case-grid" id="caseGrid">
+          <button class="case-tile" data-pi="true"><span class="c-ico">🚗</span>Car / motor vehicle accident</button>
+          <button class="case-tile" data-pi="true"><span class="c-ico">🚶</span>Slip, trip &amp; fall</button>
+          <button class="case-tile" data-pi="true"><span class="c-ico">🏗️</span>Workplace / on-the-job injury</button>
+          <button class="case-tile" data-pi="true"><span class="c-ico">🐕</span>Dog bite / animal injury</button>
+          <button class="case-tile" data-pi="true"><span class="c-ico">🩺</span>Medical injury / malpractice</button>
+          <button class="case-tile" data-pi="false"><span class="c-ico">📄</span>Something else (not injury)</button>
+        </div>
+
+        <div class="notice notice-warn" id="nonPiNotice" hidden>
+          <strong>Justly isn't the right fit for this — yet.</strong>
+          <p>We currently represent <em>personal injury</em> matters only. For other legal needs we can't help right now, but we can point you to a referral resource. No account information is shared without your say-so.</p>
+        </div>
+
+        <div class="actions" id="eligibilityActions" hidden>
+          <button class="btn btn-ghost" data-goto="intro">← Back</button>
+          <button class="btn btn-primary" id="eligibilityContinue">This is a personal injury case → Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3: RETAINER AGREEMENT ============ -->
+    <section class="screen" id="screen-retainer">
+      <div class="narrow">
+        <p class="eyebrow">Step 3 · Sign your retainer</p>
+        <h1>Your representation agreement</h1>
+        <p class="lede">This is the agreement that starts your attorney–client relationship. Please read it — the highlighted representations are important and you're confirming they're true.</p>
+
+        <div class="retainer">
+          <div class="retainer-scroll" id="retainerScroll">
+
+            <div class="callout callout-key">
+              <span class="callout-label">Key representation</span>
+              <p>You represent that <strong>your matter is a personal injury case</strong>, and you understand that
+              <strong>Justly represents only the personal-injury portion of your claim.</strong> Any non-PI claims
+              (for example, pure property-damage disputes, contract, or employment claims) are <strong>not</strong> covered by this agreement.</p>
+            </div>
+
+            <div class="callout callout-fee">
+              <span class="callout-label">Our fee — 20%, not 40%</span>
+              <p>Because Justly uses artificial intelligence to prepare and manage your case, our contingency fee is
+              <strong>twenty percent (20%) of any recovery</strong> — roughly half the traditional 40% personal-injury contingency fee.
+              <strong>You pay nothing unless we recover money for you.</strong></p>
+            </div>
+
+            <div class="callout callout-key">
+              <span class="callout-label">Time & statute-of-limitations representation</span>
+              <p>You represent, <strong>to the best of your knowledge</strong>, that the accident
+              <strong>did not happen more than two (2) years ago</strong>, and that there are
+              <strong>no statute-of-limitations issues</strong> that you are aware of that would bar your claim.
+              You understand that deadlines vary by state and that providing accurate dates is critical.</p>
+            </div>
+
+            <h3>Accident details</h3>
+            <p class="muted">These details are part of your signed retainer. Please make sure they're accurate.</p>
+            <div class="field-row">
+              <label>State where the accident occurred
+                <select name="accidentState" id="accidentState" required>
+                  <option value="" disabled selected>Select a state…</option>
+                </select>
+              </label>
+              <label>Date of the accident
+                <input type="date" name="accidentDate" id="accidentDate" required />
+              </label>
+            </div>
+            <div class="notice notice-warn" id="dateWarn" hidden></div>
+
+            <h3>Authorization to contact you</h3>
+            <div class="callout callout-contact">
+              <span class="callout-label">Contact consent</span>
+              <p>You authorize Justly, its attorneys, its <strong>affiliated and partner law firms</strong>, and their
+              authorized agents to <strong>contact you by phone, text message, email, and other means</strong> — including
+              autodialed or prerecorded calls and texts to the number(s) you provide — regarding your case, your account,
+              and related legal services. Message and data rates may apply. You may ask us to stop contacting you by a
+              given method at any time, and doing so will not affect the representation.</p>
+            </div>
+
+            <h3>Scope, and what this isn't</h3>
+            <p class="agreement-body">
+              Justly and its supervising attorneys agree to represent you on the personal-injury portion of your claim,
+              subject to conflict checks and acceptance of your case. AI-generated information provided through the chat
+              portal is to help gather facts and organize your case; it is <strong>not a substitute for the professional
+              judgment of a licensed attorney</strong>, and significant legal decisions are reviewed by a member of our legal team.
+              This agreement may be terminated by either party consistent with the applicable rules of professional conduct.
+            </p>
+          </div>
+
+          <div class="sign-box">
+            <p class="sign-instruction">I have read and agree to the representation agreement above, including each highlighted representation.</p>
+            <label class="checkline">
+              <input type="checkbox" id="ackPI" />
+              <span>I confirm this is a <strong>personal injury</strong> case and that Justly represents only the PI portion.</span>
+            </label>
+            <label class="checkline">
+              <input type="checkbox" id="ackFee" />
+              <span>I understand the <strong>20% contingency fee</strong>.</span>
+            </label>
+            <label class="checkline">
+              <input type="checkbox" id="ackSOL" />
+              <span>To the best of my knowledge, the accident was <strong>within the last 2 years</strong> with no statute-of-limitations issues I'm aware of.</span>
+            </label>
+            <label class="checkline">
+              <input type="checkbox" id="ackContact" />
+              <span>I authorize <strong>Justly and its partner firms to contact me</strong> as described.</span>
+            </label>
+
+            <label class="sig-field">Type your full legal name to sign
+              <input type="text" id="signature" placeholder="Type your name" autocomplete="off" />
+            </label>
+            <div class="sig-meta">
+              <span id="sigDate"></span>
+              <span class="muted">Electronic signature · legally binding</span>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-ghost" data-goto="eligibility">← Back</button>
+              <button class="btn btn-primary" id="signBtn" disabled>Sign &amp; start my case</button>
+            </div>
+            <p class="fineprint" id="signHint">Complete the accident details, check each box, and type your name to enable signing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 4: CHATBOT PORTAL ============ -->
+    <section class="screen screen-full" id="screen-portal">
+      <div class="portal">
+        <!-- Left: case checklist / guidance -->
+        <aside class="portal-side">
+          <div class="case-summary" id="caseSummary">
+            <h3>Your case</h3>
+            <dl>
+              <dt>Client</dt><dd id="sumName">—</dd>
+              <dt>Type</dt><dd>Personal injury</dd>
+              <dt>State</dt><dd id="sumState">—</dd>
+              <dt>Accident date</dt><dd id="sumDate">—</dd>
+              <dt>Fee</dt><dd>20% contingency</dd>
+            </dl>
+          </div>
+
+          <div class="checklist">
+            <h4>What we're gathering</h4>
+            <p class="muted small">We'll guide you through these. Answer in any order — and ask us anything along the way.</p>
+            <ul id="checklist">
+              <li data-key="story"><span class="chk"></span>What happened</li>
+              <li data-key="where"><span class="chk"></span>Where &amp; when</li>
+              <li data-key="injuries"><span class="chk"></span>Your injuries &amp; treatment</li>
+              <li data-key="report"><span class="chk"></span>Police / incident report</li>
+              <li data-key="insurance"><span class="chk"></span>Insurance information</li>
+              <li data-key="docs"><span class="chk"></span>Upload documents</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-human btn-block" id="talkHumanBtn">
+            <span>🧑‍⚖️</span> Talk to my legal team
+          </button>
+          <p class="muted small center">Real people. Usually replies within a few hours.</p>
+        </aside>
+
+        <!-- Right: chat -->
+        <section class="chat">
+          <div class="chat-head">
+            <div class="chat-head-id">
+              <span class="avatar">§</span>
+              <div>
+                <strong>Justly Assistant</strong>
+                <span class="status"><span class="pulse"></span>Privileged · guided intake</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="talkHumanBtnTop">Request a lawyer</button>
+          </div>
+
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+          <!-- guided suggestion chips -->
+          <div class="suggestions" id="suggestions"></div>
+
+          <div class="chat-input">
+            <button class="icon-btn" id="attachBtn" title="Upload a document">📎</button>
+            <input type="file" id="fileInput" multiple hidden />
+            <textarea id="chatInput" rows="1" placeholder="Type your answer, or ask any personal-injury question…"></textarea>
+            <button class="icon-btn send" id="sendBtn" title="Send">➤</button>
+          </div>
+          <p class="disclaimer-strip">AI assistant. Information here is not final legal advice; complex questions are routed to a licensed attorney on your team.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL: talk to a human ============ -->
+  <div class="modal-overlay" id="humanModal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="humanModalClose">✕</button>
+      <h2>Connect with your legal team</h2>
+      <p class="muted">A licensed member of your legal team will pick up your case. How would you like to connect?</p>
+      <div class="human-options" id="humanOptions">
+        <button class="human-opt" data-mode="chat"><span>💬</span><div><strong>Live chat now</strong><small>Hand off this conversation to a lawyer</small></div></button>
+        <button class="human-opt" data-mode="callback"><span>📞</span><div><strong>Request a callback</strong><small>Pick a time that works for you</small></div></button>
+      </div>
+
+      <form id="callbackForm" hidden>
+        <label>Best number
+          <input type="tel" id="cbPhone" placeholder="(555) 123-4567" />
+        </label>
+        <label>When should we call?
+          <select id="cbWhen">
+            <option>As soon as possible</option>
+            <option>This afternoon</option>
+            <option>Tomorrow morning</option>
+            <option>Tomorrow afternoon</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Confirm callback</button>
+      </form>
+
+      <div class="human-confirm" id="humanConfirm" hidden></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
