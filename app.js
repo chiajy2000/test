@@ -373,3 +373,27 @@ $("#callbackForm").addEventListener("submit", e => {
     <button class="btn btn-primary btn-block" onclick="document.getElementById('humanModal').hidden=true">Done</button>`;
   systemSay(`📞 Callback requested — your legal team will reach out ${when}.`);
 });
+
+/* ============================================================
+   DEV-SKIP · TEMPORARY screen navigator — REMOVE BEFORE LAUNCH
+   Lets you jump between screens without filling out each step.
+   To remove: delete this block, the #devSkip markup in
+   index.html, and the .dev-skip CSS.
+   ============================================================ */
+(function () {
+  const NAMES = { intro: "Welcome", eligibility: "Case type", retainer: "Retainer", portal: "Portal" };
+  const label = $("#devScreenName");
+  const current = () => {
+    const s = document.querySelector(".screen.active");
+    return s ? s.id.replace("screen-", "") : "intro";
+  };
+  const sync = () => { if (label) label.textContent = NAMES[current()] || "—"; };
+  const jump = dir => {
+    const i = STEP_ORDER.indexOf(current());
+    goto(STEP_ORDER[Math.min(Math.max(i + dir, 0), STEP_ORDER.length - 1)]);
+    sync();
+  };
+  $("#devNext")?.addEventListener("click", () => jump(1));
+  $("#devPrev")?.addEventListener("click", () => jump(-1));
+  sync();
+})();
