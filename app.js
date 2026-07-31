@@ -390,7 +390,9 @@ $("#callbackForm").addEventListener("submit", e => {
   const sync = () => { if (label) label.textContent = NAMES[current()] || "—"; };
   const jump = dir => {
     const i = STEP_ORDER.indexOf(current());
-    goto(STEP_ORDER[Math.min(Math.max(i + dir, 0), STEP_ORDER.length - 1)]);
+    // wrap around so Skip always advances (Portal -> Welcome, Welcome <- Portal)
+    const n = (i + dir + STEP_ORDER.length) % STEP_ORDER.length;
+    goto(STEP_ORDER[n]);
     sync();
   };
   $("#devNext")?.addEventListener("click", () => jump(1));
