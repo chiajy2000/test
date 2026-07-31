@@ -161,6 +161,8 @@ input.invalid, select.invalid { border-color: var(--danger); box-shadow: 0 0 0 3
 .checkline { display: flex; align-items: flex-start; gap: 11px; font-weight: 400; font-size: 14px; margin-top: 16px; cursor: pointer; color: var(--ink-2); }
 .checkline input { margin-top: 2px; flex: none; width: 16px; height: 16px; accent-color: var(--brand); }
 .checkline strong { font-weight: 600; color: var(--ink); }
+.checkline a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.checkline a:hover { color: var(--brand-2); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .fineprint { font-size: 12px; color: var(--muted); margin-top: 18px; line-height: 1.55; }
 
