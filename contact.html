@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an Assessment — Lodestar Competition Counsel</title>
+<meta name="description" content="Start a confidential case assessment. Tell us what a competitor is doing and we'll give you a candid, merit-first read on your options.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3873f' d='M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="disclaimer-strip">
+  <div class="container"><p>Submitting this form does not create an attorney-client relationship. Please do not send confidential or time-sensitive details until we confirm we can represent you.</p></div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html" aria-label="Lodestar Competition Counsel home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="#b3873f" d="M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/><circle cx="16" cy="16" r="2.4" fill="#0e1726"/></svg>
+        <span class="brand__name">Lodestar<small>Competition Counsel</small></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html#practice">What we handle</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="approach.html">Our approach</a></li>
+        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a class="btn btn--ghost" href="index.html">Home</a>
+        <a class="btn btn--primary" href="pricing.html">Fee schedule</a>
+      </div>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Request an assessment</p>
+    <h1>Tell us what you're up against</h1>
+    <p class="lead">Start with a $2,500 case assessment — credited toward any engagement you decide to pursue. You'll get a written, candid read on whether the law is on your side and what the most cost-efficient response looks like.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-detail">
+          <h3>Confidential intake</h3>
+          <p>Share the outline of your situation below, or reach us directly. We'll respond within one business day to arrange a privileged conversation.</p>
+        </div>
+        <div class="contact-detail">
+          <h3>Email</h3>
+          <p><a href="mailto:intake@lodestarcounsel.example">intake@lodestarcounsel.example</a></p>
+        </div>
+        <div class="contact-detail">
+          <h3>Phone</h3>
+          <p>(000) 555‑0100 · Mon–Fri, 9am–6pm</p>
+        </div>
+        <div class="contact-detail">
+          <h3>What happens next</h3>
+          <p>1&nbsp;· We run a conflicts check.&nbsp; 2&nbsp;· We schedule a confidential call.&nbsp; 3&nbsp;· If we can help, we send an engagement letter with fixed fees before any work begins.</p>
+        </div>
+        <div class="note"><strong>A note on privilege.</strong> An attorney-client relationship — and full privilege protection — begins only when we both sign an engagement agreement. Please keep your first message high-level and avoid sending sensitive documents until we've confirmed there is no conflict.</div>
+      </div>
+
+      <form class="form" id="intake-form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="issue">What's happening?</label>
+          <select id="issue" name="issue">
+            <option value="">Select the closest match…</option>
+            <option>Suspected trade-secret theft</option>
+            <option>False advertising / disparagement</option>
+            <option>Interference with customers or contracts</option>
+            <option>Employee poaching + misuse of information</option>
+            <option>IP infringement (copyright / patent / trademark)</option>
+            <option>We received a demand or were sued</option>
+            <option>Not sure — need guidance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="summary">Brief summary (keep it high-level)</label>
+          <textarea id="summary" name="summary" placeholder="A few sentences on what the competitor is doing and the impact on your business. Please don't include confidential documents yet."></textarea>
+        </div>
+        <div class="field">
+          <label for="urgency">Urgency</label>
+          <select id="urgency" name="urgency">
+            <option>Exploring options</option>
+            <option>Active problem, weeks to act</option>
+            <option>Urgent — information may be leaking now</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center">Send request</button>
+        <p class="form__note">By submitting, you acknowledge this does not create an attorney-client relationship and that no confidential relationship exists until a written engagement is signed.</p>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="#b3873f" d="M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/><circle cx="16" cy="16" r="2.4" fill="#fff"/></svg>
+          <span class="brand__name">Lodestar<small>Competition Counsel</small></span>
+        </a>
+        <p>A boutique competition and IP litigation firm helping AI companies respond to unfair competition — proportionately, on the merits, and at a price they can see.</p>
+      </div>
+      <div><h4>Firm</h4><ul>
+        <li><a href="index.html#practice">What we handle</a></li>
+        <li><a href="approach.html">Our approach</a></li>
+        <li><a href="index.html#process">Process</a></li>
+      </ul></div>
+      <div><h4>Pricing</h4><ul>
+        <li><a href="pricing.html">Fee schedule</a></li>
+        <li><a href="index.html#pricing">Escalation steps</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:intake@lodestarcounsel.example">intake@lodestarcounsel.example</a></li>
+        <li>(000) 555‑0100</li>
+      </ul></div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Attorney Advertising.</strong> This website is provided for general informational purposes only and does not constitute legal advice. Nothing on this site — including this form — creates an attorney-client relationship, which is formed only upon a signed engagement agreement with the firm. Do not send confidential or privileged information through this form.</p>
+      <p><strong>No guarantee of results.</strong> Prior results do not guarantee a similar outcome. Any fees described are illustrative estimates governed solely by a written engagement letter and the applicable rules of professional conduct.</p>
+      <p><strong>Illustrative firm.</strong> "Lodestar Competition Counsel" is a fictional firm presented as a website demonstration. This intake form is a front-end demonstration and does not transmit data.</p>
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> Lodestar Competition Counsel (illustrative). All rights reserved.</span>
+        <span>Attorney Advertising · Not legal advice</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
